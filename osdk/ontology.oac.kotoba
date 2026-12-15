@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4641
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.textilewholesaletrade.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4641")
+  (:iri-base "https://itonami.cloud/ns/textile-wholesale-trade#")
+
+  (class :textile-wholesale-trade/TextileOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-wholesale-trade/DomainGovernedArtifact])
+    (:primary-key :textile-wholesale-trade/entityId)
+    (:required [:textile-wholesale-trade/entityId :textile-wholesale-trade/orderNumber :textile-wholesale-trade/orderDate :textile-wholesale-trade/totalAmount :textile-wholesale-trade/isApproved :textile-wholesale-trade/lineItemCount])
+    (:invariant "Each order must traverse intake, diligence, dispatch and settlement phases in strict sequence; no phase may be skipped.")
+    (:meaning "governor-phase"))
+
+  (class :textile-wholesale-trade/CounterpartyEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-wholesale-trade/DomainGovernedArtifact])
+    (:primary-key :textile-wholesale-trade/entityId)
+    (:required [:textile-wholesale-trade/entityId :textile-wholesale-trade/legalName :textile-wholesale-trade/jurisdictionCode :textile-wholesale-trade/sanctionsScreeningDate :textile-wholesale-trade/isSanctionsCleared :textile-wholesale-trade/creditScore])
+    (:invariant "No order may proceed to dispatch unless the counterparty's isSanctionsCleared is true and sanctionsScreeningDate is within 90 days.")
+    (:meaning "compliance-gate"))
+
+  (class :textile-wholesale-trade/SupplyChainRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-wholesale-trade/DomainGovernedArtifact])
+    (:primary-key :textile-wholesale-trade/entityId)
+    (:required [:textile-wholesale-trade/entityId :textile-wholesale-trade/originCountryCode :textile-wholesale-trade/verificationDate :textile-wholesale-trade/isForcedLaborCleared :textile-wholesale-trade/auditTrailDepth])
+    (:invariant "A supply chain record originating from a high-risk jurisdiction requires isForcedLaborCleared to be true before goods dispatch is permitted.")
+    (:meaning "rebuttable-presumption"))
+
+  (class :textile-wholesale-trade/GoodsDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-wholesale-trade/DomainGovernedArtifact])
+    (:primary-key :textile-wholesale-trade/entityId)
+    (:required [:textile-wholesale-trade/entityId :textile-wholesale-trade/dispatchNumber :textile-wholesale-trade/dispatchDate :textile-wholesale-trade/shippingWeightKg :textile-wholesale-trade/isDelivered :textile-wholesale-trade/carrierCode])
+    (:invariant "An invoice must be settled within 60 days of issueDate or the governor flags it for escalation.")
+    (:meaning "temporal-constraint"))
+
+  (class :textile-wholesale-trade/InvoiceSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-wholesale-trade/DomainGovernedArtifact])
+    (:primary-key :textile-wholesale-trade/entityId)
+    (:required [:textile-wholesale-trade/entityId :textile-wholesale-trade/invoiceNumber :textile-wholesale-trade/issueDate :textile-wholesale-trade/dueDate :textile-wholesale-trade/settledAmount :textile-wholesale-trade/isFullySettled])
+    (:invariant "Every GovernorDecision must be immutable once written; no retroactive modification of decisionTimestamp or isApproved is allowed.")
+    (:meaning "audit-trail"))
+
+  (class :textile-wholesale-trade/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:textile-wholesale-trade/DomainGovernedArtifact])
+    (:primary-key :textile-wholesale-trade/entityId)
+    (:required [:textile-wholesale-trade/entityId :textile-wholesale-trade/decisionId :textile-wholesale-trade/decisionTimestamp :textile-wholesale-trade/phaseName :textile-wholesale-trade/isApproved :textile-wholesale-trade/confidenceScore])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An automated or operator decision record produced by the Textile Trading Governor for a given trade phase."))
+
+  (relation :textile-wholesale-trade/orderHasCounterparty
+    (:from :textile-wholesale-trade/TextileOrder)
+    (:to :textile-wholesale-trade/CounterpartyEntity)
+    (:foreign-key :textile-wholesale-trade/entityId))
+
+  (relation :textile-wholesale-trade/counterpartyHasSupplyChain
+    (:from :textile-wholesale-trade/CounterpartyEntity)
+    (:to :textile-wholesale-trade/SupplyChainRecord)
+    (:foreign-key :textile-wholesale-trade/entityId))
+
+  (relation :textile-wholesale-trade/orderHasDispatch
+    (:from :textile-wholesale-trade/TextileOrder)
+    (:to :textile-wholesale-trade/GoodsDispatch)
+    (:foreign-key :textile-wholesale-trade/entityId))
+
+  (relation :textile-wholesale-trade/dispatchHasInvoice
+    (:from :textile-wholesale-trade/GoodsDispatch)
+    (:to :textile-wholesale-trade/InvoiceSettlement)
+    (:foreign-key :textile-wholesale-trade/entityId))
+
+  (relation :textile-wholesale-trade/governorDecidedOnOrder
+    (:from :textile-wholesale-trade/GovernorDecision)
+    (:to :textile-wholesale-trade/TextileOrder)
+    (:foreign-key :textile-wholesale-trade/entityId))
+
+  (action :textile-wholesale-trade/approve-textile-order
+    (:target :textile-wholesale-trade/TextileOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isApproved to true on a textile order after all governor gates have passed."))
+
+  (action :textile-wholesale-trade/run-sanctions-screening
+    (:target :textile-wholesale-trade/CounterpartyEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a sanctions screening run and updates sanctionsScreeningDate and isSanctionsCleared."))
+
+  (action :textile-wholesale-trade/verify-forced-labor
+    (:target :textile-wholesale-trade/SupplyChainRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes forced-labor supply-chain verification and updates isForcedLaborCleared and verificationDate."))
+
+  (action :textile-wholesale-trade/dispatch-goods
+    (:target :textile-wholesale-trade/GoodsDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a goods dispatch record and sets dispatchDate."))
+
+  (action :textile-wholesale-trade/settle-invoice
+    (:target :textile-wholesale-trade/InvoiceSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a payment against an invoice and updates settledAmount and isFullySettled."))
+
+)
