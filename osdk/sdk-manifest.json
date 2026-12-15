@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-464-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4641",
+  "ontologySha256": "689bd3923300e1458ee772ccf894d0e854e18cd9c9fdb90b192055b62627f474",
+  "ontologyMetadataSha256": "1a1d223ce001e9cfb58d5771ae58ffa756e0a773ba38583b4d75ae5c948dd727",
+  "sdkTreeSha256": "444c78c027e222405e8958870de951a74c3b6da6d20a902943a03ef511b817d4",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7cf9976971085e598c05a3f7b2fed00f47de885cf4132d589c8c9532d40f1918"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "bae720941438dd79f406f589d06d143ca8651ae670647b21a0e7d6495bbb59e6"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "17865a8c1040dd34c3862d73b413ad81d6f40c2e15af7700eebe2df50a162132"
+    },
+    {
+      "path": "sdk/ontology/actions/approveTextileOrder.ts",
+      "sha256": "3fc743c1b3b3badb72e0c966cee6a4a9079605fb19f07dc4a68d95440c389510"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchGoods.ts",
+      "sha256": "d3098c0b8b9831ea0258d2e3c752607a8b1f0ba08a9ecb0cdaa051fcc837b45b"
+    },
+    {
+      "path": "sdk/ontology/actions/runSanctionsScreening.ts",
+      "sha256": "c9b84b6037ff27815d0e3bec699d74be3a4d3a7b5a04b9d1b4c72256d9f0c36f"
+    },
+    {
+      "path": "sdk/ontology/actions/settleInvoice.ts",
+      "sha256": "93eb553c319c47d283e25be50c12cee3ca3aad6e6b8148778773d25b734e36de"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyForcedLabor.ts",
+      "sha256": "200479fabf3b7289baa6c10d499b0916995ea3f935d79c37771e05afa1d0aae8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7a11dbd59c82f4f55a2857b7e83f123113135f3ad3f2089ea827060f71604d80"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "674f475338369f5a21c8b36e47b788db0421fd2d003e6755451f9c0ec01dfa6d"
+    },
+    {
+      "path": "sdk/ontology/objects/CounterpartyEntity.ts",
+      "sha256": "ce25134c2c33d677dfce10dd9e82fc02721b589a384e8ae26f21761b3a56e4d9"
+    },
+    {
+      "path": "sdk/ontology/objects/GoodsDispatch.ts",
+      "sha256": "8f5cf099749bd874042105310c9e830f0ce338d81a8d5534973d8271b560066b"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "0dcf84d206789bb0469ea016dd81082a67541733ec1f6ba577eed6863ace351f"
+    },
+    {
+      "path": "sdk/ontology/objects/InvoiceSettlement.ts",
+      "sha256": "ecc42c86d84560a120bd34bce11c53c59a3db801743137a9e09d9f9bd2f45731"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyChainRecord.ts",
+      "sha256": "db98d6fa8429bd3228710873f067b3313475e818ba779af2620e355def781b37"
+    },
+    {
+      "path": "sdk/ontology/objects/TextileOrder.ts",
+      "sha256": "7351db97219775c7ad9493ef0758db8aa045a4c143dc2fa4c052636222e96754"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
