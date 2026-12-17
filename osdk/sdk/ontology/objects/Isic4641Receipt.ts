@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GoodsDispatch } from './GoodsDispatch.js';
+import type { Isic4641SchemeEntry } from './Isic4641SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace InvoiceSettlement {
+export namespace Isic4641Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dueDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'invoiceNumber'
-    | 'isFullySettled'
-    | 'issueDate'
-    | 'settledAmount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly dispatches: $SingleLinkAccessor<GoodsDispatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4641SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace InvoiceSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'DueDate'
-     */
-    readonly dueDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace InvoiceSettlement {
     /**
      *   property status: active
      *
-     *   display name: 'InvoiceNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly invoiceNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFullySettled'
+     *   display name: 'ReceiptId'
      */
-    readonly isFullySettled: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IssueDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly issueDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettledAmount'
+     *   display name: 'RootCid'
      */
-    readonly settledAmount: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace InvoiceSettlement {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<InvoiceSettlement, InvoiceSettlement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4641Receipt, Isic4641Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InvoiceSettlement.Props = keyof InvoiceSettlement.Props,
-  > = $Osdk.Instance<InvoiceSettlement, OPTIONS, K>;
+    K extends keyof Isic4641Receipt.Props = keyof Isic4641Receipt.Props,
+  > = $Osdk.Instance<Isic4641Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof InvoiceSettlement.Props = keyof InvoiceSettlement.Props,
+    K extends keyof Isic4641Receipt.Props = keyof Isic4641Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface InvoiceSettlement extends $ObjectTypeDefinition {
+export interface Isic4641Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'InvoiceSettlement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4641Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: InvoiceSettlement.ObjectSet;
-    props: InvoiceSettlement.Props;
-    linksType: InvoiceSettlement.Links;
-    strictProps: InvoiceSettlement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'InvoiceSettlement';
-    description: 'An invoice issued and settled against a dispatched order for payment collection.';
-    displayName: 'Invoice Settlement';
+    objectSet: Isic4641Receipt.ObjectSet;
+    props: Isic4641Receipt.Props;
+    linksType: Isic4641Receipt.Links;
+    strictProps: Isic4641Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4641Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4641.';
+    displayName: 'ISIC-4641 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface InvoiceSettlement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatches: $ObjectMetadata.Link<GoodsDispatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4641SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface InvoiceSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DueDate'
-       */
-      dueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface InvoiceSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvoiceNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      invoiceNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFullySettled'
+       *   display name: 'ReceiptId'
        */
-      isFullySettled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssueDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      issueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettledAmount'
+       *   display name: 'RootCid'
        */
-      settledAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface InvoiceSettlement extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.InvoiceSettlement';
+    rid: 'ri.Isic4641Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const InvoiceSettlement = {
+export const Isic4641Receipt = {
   type: 'object',
-  apiName: 'InvoiceSettlement',
+  apiName: 'Isic4641Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.InvoiceSettlement',
+    rid: 'ri.Isic4641Receipt',
   },
-} satisfies InvoiceSettlement & { internalDoNotUseMetadata: { rid: string } } as InvoiceSettlement;
+} satisfies Isic4641Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4641Receipt;
